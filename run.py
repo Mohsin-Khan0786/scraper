@@ -13,6 +13,8 @@ mapper = Mapper()
 utils = Utils(WEBHOOK_URL)
 details_scraper = DetailScraper()
 
+# html_movies = details_scraper.get_movies_html()
+
 current_movies_list = []
 upcoming_movies_list = []
 

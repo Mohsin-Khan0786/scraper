@@ -1,22 +1,12 @@
 import requests
-
 from bs4 import BeautifulSoup
 from datetime import datetime
-
-
+from scraper import Scraper 
 
 class DetailScraper:
     def __init__(self):
-        self.url_ids = [
-            "HO00000939",
-            "HO00001009",
-            "HO00001030",
-            "HO00001017",
-            "HO00000991",
-            "HO00001011",
-            "HO00001016"
-        ]
-        self.BASE_URL = "https://cinestar.pk/Browsing/Movies/Details/h-"
+        self.BASE_URL = "https://cinestar.pk/Browsing/Movies/Details/"
+        self.scraper = Scraper()
 
     def fetch_details(self, url):
         try:
@@ -28,11 +18,18 @@ class DetailScraper:
 
     def get_movies_html(self):
         html_movies = []
-        for movie_id in self.url_ids:
-            url = f"{self.BASE_URL}{movie_id}"
+        raw_movies = self.scraper.get_current()  
+
+        for movie in raw_movies:
+            movie_id = movie.get("Id")  
+            if not movie_id:
+                continue
+
+            url = f"{self.BASE_URL}{movie_id}" 
             html_content = self.fetch_details(url)
             if html_content:
                 html_movies.append(html_content)
+
         return html_movies
 
     def parse_movie_showtimes(self, html_content):
@@ -83,7 +80,7 @@ class DetailScraper:
         return movie_data
 
     def get_all_showtimes(self):
-        """Get showtimes for all movies"""
+
         html_contents = self.get_movies_html()
         all_showtimes = []
         
