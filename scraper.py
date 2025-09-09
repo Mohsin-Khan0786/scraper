@@ -4,7 +4,8 @@ import requests
 class Scraper:
     CURRENT_URL = "https://cinestar.pk/Browsing/Home/NowShowing"
     UPCOMING_URL = "https://cinestar.pk/Browsing/Home/ComingSoon"
-
+    
+    
     def fetch(self, url):
         try:
             res = requests.post(url)
@@ -17,3 +18,6 @@ class Scraper:
 
     def get_upcoming(self):
         return self.fetch(self.UPCOMING_URL)
+    
+
+        

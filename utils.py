@@ -9,10 +9,25 @@ class Utils:
     def send_discord(self, title, movies):
         if not movies:
             return
-        msg = f"**{title}**\n" + "\n".join(
-            f"{m['title']} | {m['date']} | {m['image']}" for m in movies
-        )
-        requests.post(self.webhook, json={"content": msg})
+        
+        max_chars = 2000
+        messages = []
+        current_message = f"**{title}**\n\n"
+        
+        for m in movies:
+            movie_text = f"Movie: {m.get('title')} \nDate: {m.get('date')} \nImage: {m.get('image')}\n\n"
+            
+            if len(current_message) + len(movie_text) > max_chars:
+                messages.append(current_message)
+                current_message = movie_text
+            else:
+                current_message += movie_text
+                
+        if current_message:
+            messages.append(current_message)
+            
+        for msg in messages:
+            requests.post(self.webhook, json={"content": msg})
 
     def send_csv(self, title, movies, filename):
         if not movies:
